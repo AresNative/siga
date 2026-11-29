@@ -110,10 +110,11 @@ Patrones a replicar **exactamente**:
 
 Deben quedar centralizados en `tailwind.config.ts` y en `lib/design-tokens.ts`.
 
-- **Tipografía:** Poppins (o Euclid Circular B si está disponible), fallback Inter. Pesos: 400, 500, 600, 700. Tamaños: 12 / 14 / 16 / 20 / 24 / 32 px.
+- **Tipografía:** Poppins para textos altos y playfai display para texto general, fallback Inter. Pesos: 400, 500, 600, 700. Tamaños: 12 / 14 / 16 / 20 / 24 / 32 px.
 - **Colores:**
   - `bg`: `#FAFAFA`
   - `card`: `#FFFFFF`
+  - `titles`: `#6900FF`
   - `text`: `#111827`
   - `muted`: `#6B7280`
   - `border`: `#E5E7EB`
