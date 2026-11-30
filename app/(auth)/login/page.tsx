@@ -32,7 +32,7 @@ export default function LoginPage() {
                 </motion.div>
                 <motion.div variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }}>
                     <FloatingField
-                        label="Password"
+                        label="Contraseña"
                         type="password"
                         placeholder="••••••••••"
                         value={password}
@@ -48,10 +48,10 @@ export default function LoginPage() {
                             onChange={(e) => setRemember(e.target.checked)}
                             className="size-4 rounded border-border accent-[var(--accent)]"
                         />
-                        Remember
+                        Recordar
                     </label>
                     <a href="/forgot-password" className="font-medium text-accent-fg hover:underline">
-                        Forgot password?
+                        ¿Has olvidado tu contraseña?
                     </a>
                 </div>
 
@@ -59,10 +59,10 @@ export default function LoginPage() {
                     type="submit"
                     className="h-12 w-full rounded-md bg-primary text-sm font-medium text-primary-contrast transition-shadow duration-200 hover:shadow-md"
                 >
-                    Sign In
+                    Iniciar sesión
                 </button>
 
-                <p className="my-5 text-center text-xs text-muted">Or sign in with</p>
+                <p className="my-5 text-center text-xs text-muted">O inicia sesión con</p>
                 <div className="flex justify-center gap-3">
                     {["google", "facebook", "apple"].map((p) => (
                         <button

@@ -56,16 +56,16 @@ Ruta destino: `/app/(auth)/login` y `/app/(auth)/register`.
 
 Patrones a replicar **exactamente**:
 - **Layout de 3 capas superpuestas:**
-  1. Rail lateral izquierdo blanco con icono de marca (flecha doble), enlaces "Sign In" y "Sign Up" con iconos, e indicador activo tipo pill.
+  1. Rail lateral izquierdo blanco con icono de marca (flecha doble), enlaces "Iniciar sesión" y "Registrarse" con iconos, e indicador activo tipo pill.
   2. Panel central destacado con **imagen de fondo degradada (violeta → azul profundo, motivo montañas al atardecer)** que sobresale verticalmente por encima y por debajo de los paneles laterales (overlap con `z-index` y `border-radius` grande ≈ 24px).
   3. Panel derecho blanco con el formulario.
-- **Textos del panel central:** "Welcome back" (grande, blanco, semibold) + "Please enter your credentials" (pequeño, blanco 80% opacidad) + "Terms & Conditions" con icono de descarga.
-- **Cabecera del formulario:** "Don't have an account? **Sign Up**" (link acento).
+- **Textos del panel central:** "Bienvenido de nuevo" (grande, blanco, semibold) + "Por favor, introduce tus credenciales." (pequeño, blanco 80% opacidad) + "Terms & Conditions" con icono de descarga.
+- **Cabecera del formulario:** "No tienes una cuenta? **Registrarse**" (link acento).
 - **Inputs:** fondo `#F3F4F6`, radio 12px, altura ≈ 48px, **icono integrado a la derecha** (sobre en Email, ojo en Password), label flotante arriba en gris `#6B7280`.
 - **Checkbox "Remember"** con check animado + link "Forgot password?" alineado a la derecha.
 - **Botón principal:** negro `#0D0D0D`, texto blanco, radio 12px, ancho completo, **hover con elevación sutil y transición `cubic-bezier(0.16, 1, 0.3, 1)` 200ms**.
 - **Divider "Or sign in with"** + fila de 3 botones cuadrados OAuth (Google, Facebook, Apple), fondo blanco, borde `#E5E7EB`, radio 12px, sombra `shadow-sm`, hover con elevación.
-- **Animación de cambio Sign In ↔ Sign Up:** el panel central hace **slide horizontal + fade** mientras los formularios se cruzan; los inputs entran con `fadeInUp` escalonado (`staggerChildren: 0.05`).
+- **Animación de cambio Iniciar sesión ↔ Registrarse:** el panel central hace **slide horizontal + fade** mientras los formularios se cruzan; los inputs entran con `fadeInUp` escalonado (`staggerChildren: 0.05`).
 - **Validación en tiempo real:** borde verde `#10B981` + check si válido; borde rojo `#EF4444` + mensaje inline si inválido; shake sutil en submit fallido.
 
 #### Imagen B — Dashboard principal (aplica a TODOS los módulos)

@@ -10,8 +10,8 @@ import { ThemeSwitcher } from "@/components/theme/theme-switcher";
 const MOTION_EASE = [0.16, 1, 0.3, 1] as const;
 
 const NAV = [
-    { href: "/login", label: "Sign In", icon: UserCheck },
-    { href: "/register", label: "Sign Up", icon: UserPlus },
+    { href: "/login", label: "Iniciar sesión", icon: UserCheck },
+    { href: "/register", label: "Registrarse", icon: UserPlus },
 ] as const;
 
 export function AuthLayout({
@@ -76,18 +76,18 @@ export function AuthLayout({
                         >
                             <div className="flex h-full flex-col justify-end p-8 text-white">
                                 <h1 className="font-[family-name:var(--font-heading)] text-2xl font-semibold">
-                                    {mode === "login" ? "Welcome back" : "Create your account"}
+                                    {mode === "login" ? "Bienvenido de nuevo" : "Create your account"}
                                 </h1>
                                 <p className="mt-1 text-sm text-white/80">
                                     {mode === "login"
-                                        ? "Please enter your credentials"
+                                        ? "Por favor, introduce tus credenciales."
                                         : "A few details and you're in"}
                                 </p>
                                 <a
                                     href="/terms"
                                     className="mt-6 inline-flex items-center gap-1.5 text-xs text-white/70 hover:text-white"
                                 >
-                                    Terms &amp; Conditions
+                                    Términos y condiciones
                                     <Download className="size-3.5" />
                                 </a>
                             </div>
@@ -101,16 +101,16 @@ export function AuthLayout({
                         <div className="hidden md:block" />
                         {mode === "login" ? (
                             <p className="text-sm text-muted">
-                                Don&apos;t have an account?{" "}
+                                ¿No tienes una cuenta?{" "}
                                 <Link href="/register" className="font-medium text-accent-fg hover:underline">
-                                    Sign Up
+                                    Registrarse
                                 </Link>
                             </p>
                         ) : (
                             <p className="text-sm text-muted">
                                 Already have an account?{" "}
                                 <Link href="/login" className="font-medium text-accent-fg hover:underline">
-                                    Sign In
+                                    Iniciar sesión
                                 </Link>
                             </p>
                         )}
