@@ -1,26 +1,225 @@
 @import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/* ── Base clara (valores de rules-claude-ai.md) ───────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --bg: #FAFAFA;
+  --card: #FFFFFF;
+  --text: #111827;
+  --muted: #6B7280;
+  --border: #E5E7EB;
+  --input-bg: #F3F4F6;
+  --primary: #0D0D0D;
+  --primary-contrast: #FFFFFF;
+  --nav-active: #111827;
+  --nav-active-contrast: #FFFFFF;
+
+  --success: #10B981;
+  --warning: #F59E0B;
+  --info: #3B82F6;
+  --danger: #EF4444;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 200ms;
+  --dur-view: 400ms;
+  --dur-progress: 1000ms;
+
+  /* Acento por defecto = violeta */
+  --accent: #6C5CE7;
+  --accent-contrast: #FFFFFF;
+  --accent-fg: #6C5CE7;
+  --titles: #6900FF;
+  --auth-from: #7C3AED;
+  --auth-to: #1E1B4B;
 }
 
+/* ── Modo oscuro (derivado, no está en el documento) ──────────────── */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0A0A0F;
+  --card: #14141B;
+  --text: #F3F4F6;
+  --muted: #9CA3AF;
+  --border: #26262F;
+  --input-bg: #1C1C25;
+  --primary: #F3F4F6;
+  --primary-contrast: #0D0D0D;
+  --nav-active: #F3F4F6;
+  --nav-active-contrast: #111827;
+
+  --success: #34D399;
+  --warning: #FBBF24;
+  --info: #60A5FA;
+  --danger: #F87171;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+
+  --accent-fg: #A29BFE;
+  --titles: #A78BFA;
+}
+
+/* ── Acentos: claro ───────────────────────────────────────────────── */
+[data-accent="blue"] {
+  --accent: #2563EB;
+  --accent-contrast: #FFFFFF;
+  --accent-fg: #2563EB;
+  --titles: #1D4ED8;
+  --auth-from: #2563EB;
+  --auth-to: #172554;
+}
+
+[data-accent="emerald"] {
+  --accent: #047857;
+  --accent-contrast: #FFFFFF;
+  --accent-fg: #047857;
+  --titles: #065F46;
+  --auth-from: #059669;
+  --auth-to: #022C22;
+}
+
+[data-accent="rose"] {
+  --accent: #E11D48;
+  --accent-contrast: #FFFFFF;
+  --accent-fg: #BE123C;
+  --titles: #9F1239;
+  --auth-from: #E11D48;
+  --auth-to: #4C0519;
+}
+
+[data-accent="amber"] {
+  --accent: #F59E0B;
+  --accent-contrast: #111827;
+  --accent-fg: #B45309;
+  --titles: #92400E;
+  --auth-from: #D97706;
+  --auth-to: #451A03;
+}
+
+[data-accent="graphite"] {
+  --accent: #111827;
+  --accent-contrast: #FFFFFF;
+  --accent-fg: #374151;
+  --titles: #111827;
+  --auth-from: #4B5563;
+  --auth-to: #111827;
+}
+
+/* ── Acentos: oscuro ──────────────────────────────────────────────── */
+[data-theme="dark"][data-accent="violet"] {
+  --accent: #6C5CE7;
+  --accent-contrast: #FFFFFF;
+  --accent-fg: #A29BFE;
+  --titles: #A78BFA;
+}
+
+[data-theme="dark"][data-accent="blue"] {
+  --accent: #2563EB;
+  --accent-contrast: #FFFFFF;
+  --accent-fg: #60A5FA;
+  --titles: #93C5FD;
+}
+
+[data-theme="dark"][data-accent="emerald"] {
+  --accent: #059669;
+  --accent-contrast: #FFFFFF;
+  --accent-fg: #34D399;
+  --titles: #6EE7B7;
+}
+
+[data-theme="dark"][data-accent="rose"] {
+  --accent: #E11D48;
+  --accent-contrast: #FFFFFF;
+  --accent-fg: #FB7185;
+  --titles: #FDA4AF;
+}
+
+[data-theme="dark"][data-accent="amber"] {
+  --accent: #F59E0B;
+  --accent-contrast: #111827;
+  --accent-fg: #FBBF24;
+  --titles: #FCD34D;
+}
+
+[data-theme="dark"][data-accent="graphite"] {
+  --accent: #F3F4F6;
+  --accent-contrast: #111827;
+  --accent-fg: #D1D5DB;
+  --titles: #F3F4F6;
+}
+
+/* Fondos suaves de pills (15 % del color, como pide el documento) */
+:root {
+  --accent-soft: color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+/* ── Tokens para utilidades Tailwind (bg-card, text-muted, etc.) ──── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-input: var(--input-bg);
+  --color-primary: var(--primary);
+  --color-primary-contrast: var(--primary-contrast);
+  --color-accent: var(--accent);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-titles: var(--titles);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-danger: var(--danger);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+
+  --font-heading: var(--font-poppins), var(--font-inter), system-ui, sans-serif;
+  --font-body: var(--font-playfair), var(--font-inter), serif;
+  --font-ui: var(--font-inter), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+  }
+
+  /* Inter donde la legibilidad de datos importa */
+  input,
+  button,
+  select,
+  textarea,
+  table {
+    font-family: var(--font-ui);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
