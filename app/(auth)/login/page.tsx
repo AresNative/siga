@@ -1,20 +1,21 @@
-// app/auth/login/page.tsx
 "use client";
 
-import { useState } from "react";
+import { useActionState } from "react";
 import { Mail } from "lucide-react";
 import { motion } from "motion/react";
 import { AuthLayout } from "@/components/auth/auth-layout";
 import { FloatingField } from "@/components/auth/floating-field";
+import { loginAction, type ActionState } from "@/lib/auth/actions";
+
+const initial: ActionState = {};
 
 export default function LoginPage() {
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
-    const [remember, setRemember] = useState(true);
+    const [state, formAction, pending] = useActionState(loginAction, initial);
 
     return (
         <AuthLayout mode="login">
             <motion.form
+                action={formAction}
                 initial="hidden"
                 animate="show"
                 variants={{ show: { transition: { staggerChildren: 0.05 } } }}
@@ -22,44 +23,59 @@ export default function LoginPage() {
             >
                 <motion.div variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }}>
                     <FloatingField
-                        label="Email"
+                        label="Correo"
+                        name="email"
                         type="email"
                         icon={Mail}
-                        placeholder="youremail@gmail.com"
-                        value={email}
-                        onChange={setEmail}
+                        placeholder="tucorreo@gmail.com"
+                        error={state.fieldErrors?.email}
+                        autoComplete="email"
+                        required
                     />
                 </motion.div>
+
                 <motion.div variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }}>
                     <FloatingField
                         label="Contraseña"
+                        name="password"
                         type="password"
                         placeholder="••••••••••"
-                        value={password}
-                        onChange={setPassword}
+                        error={state.fieldErrors?.password}
+                        autoComplete="current-password"
+                        required
                     />
                 </motion.div>
+
+                {state.error && (
+                    <p role="alert" className="mb-4 rounded-md bg-danger/10 px-3 py-2 text-sm text-danger">
+                        {state.error}
+                    </p>
+                )}
 
                 <div className="mb-6 flex items-center justify-between text-sm">
                     <label className="flex items-center gap-2 text-muted">
                         <input
                             type="checkbox"
-                            checked={remember}
-                            onChange={(e) => setRemember(e.target.checked)}
+                            name="remember"
+                            defaultChecked
                             className="size-4 rounded border-border accent-[var(--accent)]"
                         />
-                        Recordar
+                        Recordarme
                     </label>
                     <a href="/forgot-password" className="font-medium text-accent-fg hover:underline">
-                        ¿Has olvidado tu contraseña?
+                        ¿Olvidaste tu contraseña?
                     </a>
                 </div>
 
                 <button
                     type="submit"
-                    className="h-12 w-full rounded-md bg-primary text-sm font-medium text-primary-contrast transition-shadow duration-200 hover:shadow-md"
+                    disabled={pending}
+                    className="flex h-12 w-full items-center justify-center gap-2 rounded-md bg-primary text-sm font-medium text-primary-contrast transition-shadow duration-200 hover:shadow-md disabled:opacity-70"
                 >
-                    Iniciar sesión
+                    {pending && (
+                        <span className="size-4 animate-spin rounded-full border-2 border-primary-contrast/30 border-t-primary-contrast" />
+                    )}
+                    {pending ? "Entrando..." : "Iniciar sesión"}
                 </button>
 
                 <p className="my-5 text-center text-xs text-muted">O inicia sesión con</p>
@@ -71,16 +87,11 @@ export default function LoginPage() {
                             aria-label={`Continuar con ${p}`}
                             className="flex size-12 items-center justify-center rounded-md border border-border bg-card shadow-sm transition-transform duration-200 hover:-translate-y-px"
                         >
-                            <SocialIcon provider={p} />
+                            <span className="text-xs capitalize text-muted">{p[0].toUpperCase()}</span>
                         </button>
                     ))}
                 </div>
             </motion.form>
         </AuthLayout>
     );
-}
-
-function SocialIcon({ provider }: { provider: string }) {
-    // Sustituir por los SVG reales de marca cuando se integren los proveedores OAuth.
-    return <span className="text-xs capitalize text-muted">{provider[0].toUpperCase()}</span>;
 }

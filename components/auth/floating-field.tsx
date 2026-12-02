@@ -7,24 +7,28 @@ import { Eye, EyeOff } from "lucide-react";
 
 interface FloatingFieldProps {
     label: string;
+    name: string;
     type?: "text" | "email" | "password";
     icon?: LucideIcon;
     placeholder?: string;
+    defaultValue?: string;
     error?: string;
     valid?: boolean;
-    value: string;
-    onChange: (v: string) => void;
+    required?: boolean;
+    autoComplete?: string;
 }
 
 export function FloatingField({
     label,
+    name,
     type = "text",
     icon: Icon,
     placeholder,
+    defaultValue,
     error,
     valid,
-    value,
-    onChange,
+    required,
+    autoComplete,
 }: FloatingFieldProps) {
     const id = useId();
     const [show, setShow] = useState(false);
@@ -47,11 +51,14 @@ export function FloatingField({
             >
                 <input
                     id={id}
+                    name={name}
                     type={inputType}
-                    value={value}
+                    defaultValue={defaultValue}
                     placeholder={placeholder}
+                    required={required}
+                    autoComplete={autoComplete}
                     aria-invalid={!!error}
-                    onChange={(e) => onChange(e.target.value)}
+                    aria-describedby={error ? `${id}-error` : undefined}
                     className="h-full flex-1 bg-transparent text-sm text-text outline-none placeholder:text-muted"
                 />
                 {isPassword ? (
@@ -67,7 +74,11 @@ export function FloatingField({
                     Icon && <Icon className="size-4 text-muted" aria-hidden />
                 )}
             </div>
-            {error && <p className="mt-1 text-xs text-danger">{error}</p>}
+            {error && (
+                <p id={`${id}-error`} className="mt-1 text-xs text-danger">
+                    {error}
+                </p>
+            )}
         </div>
     );
 }

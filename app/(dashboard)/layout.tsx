@@ -1,31 +1,29 @@
-// app/(dashboard)/layout.tsx
-import { DashboardShell } from "@/components/dashboard/dashboard-shell";
-import { DASHBOARD_NAV } from "@/config/dashboard-nav";
-import { createClient } from "@/lib/supabase/server";
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
+import { DashboardShell } from "@/components/dashboard/dashboard-shell";
+import { getSession } from "@/lib/auth/session";
 
-export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
-    const supabase = await createClient();
-    const { data: { user } } = await supabase.auth.getUser();
+export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+    return (
+        <Suspense fallback={<div className="min-h-screen bg-bg" aria-busy="true" />}>
+            <DashboardGate>{children}</DashboardGate>
+        </Suspense>
+    );
+}
+
+async function DashboardGate({ children }: { children: React.ReactNode }) {
+    // Detiene el prerenderizado aquí: el resto solo corre en request time.
+    await connection();
+
+    const { user, profile } = await getSession();
     if (!user) redirect("/login");
-
-    const { data: profile } = await supabase
-        .from("profiles")
-        .select("full_name")
-        .eq("id", user.id)
-        .single();
 
     return (
         <DashboardShell
-            nav={DASHBOARD_NAV}
             productName="SIGA"
             userName={profile?.full_name ?? user.email ?? "Usuario"}
-            onLogout={async () => {
-                "use server";
-                const s = await createClient();
-                await s.auth.signOut();
-                redirect("/login");
-            }}
+            avatarUrl={profile?.avatar_url ?? undefined}
         >
             {children}
         </DashboardShell>
