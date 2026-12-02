@@ -5,22 +5,25 @@ import { usePathname } from "next/navigation";
 import { Bell, Search, Sparkles } from "lucide-react";
 import { DASHBOARD_NAV } from "@/config/dashboard-nav";
 import { LogoutButton } from "@/components/dashboard/logout-button";
+import { filterNavByRole, type TenantRole } from "@/config/dashboard-nav";
 
 export function DashboardShell({
     children,
     productName,
     userName,
     avatarUrl,
+    role,
     onAsk,
 }: {
-    children: React.ReactNode;
-    productName: string;
-    userName: string;
-    avatarUrl?: string;
-    onAsk?: () => void;
+        children: React.ReactNode;
+        productName: string;
+        userName: string;
+        avatarUrl?: string;
+        role: TenantRole;
+        onAsk?: () => void;
 }) {
     const pathname = usePathname();
-
+    const nav = filterNavByRole(role);
     return (
         <div className="min-h-screen bg-bg">
             <header className="sticky top-0 z-30 border-b border-border bg-bg/85 backdrop-blur">
