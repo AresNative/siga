@@ -30,8 +30,8 @@ export function DashboardShell({
                 <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-6 px-6">
                     {/* Logo */}
                     <Link href="/dashboard" className="flex shrink-0 items-center gap-2">
-                        <span className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-contrast text-[11px] font-bold">
-                            {productName[0]}
+                        <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-contrast">
+                            <img src="/favicon.svg" alt="Siga" className="size-6 text-text" aria-hidden />
                         </span>
                         <span className="text-sm font-semibold text-text">{productName}</span>
                     </Link>
