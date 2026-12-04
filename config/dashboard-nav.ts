@@ -6,6 +6,7 @@ import {
   ClipboardList,
   Users,
   Wallet,
+  Settings,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -62,6 +63,11 @@ export const DASHBOARD_NAV: DashboardNavItem[] = [
     label: "Nómina",
     icon: Wallet,
     roles: ["owner", "admin"],
+  },
+  {
+    href: "/settings/preferencias",
+    label: "Configuración",
+    icon: Settings,
   },
 ];
 

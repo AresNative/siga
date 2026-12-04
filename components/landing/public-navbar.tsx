@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronsRight } from "lucide-react";
+import { ThemeSwitcher } from "@/components/theme/theme-switcher";
 
 const LINKS = [
     { href: "/#areas", label: "Áreas" },
@@ -19,7 +19,7 @@ export function PublicNavbar() {
             <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
                 <Link href="/" className="flex items-center gap-2">
                     <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-contrast">
-                        <ChevronsRight className="size-5" />
+                        <img src="/favicon.svg" alt="Siga" className="size-6 text-text" aria-hidden />
                     </span>
                     <span className="text-xl font-bold tracking-tight text-text">SIGA</span>
                 </Link>

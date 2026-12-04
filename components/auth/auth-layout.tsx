@@ -4,8 +4,7 @@
 import { motion, AnimatePresence } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronsRight, UserPlus, UserCheck, Download } from "lucide-react";
-import { ThemeSwitcher } from "@/components/theme/theme-switcher";
+import {  UserPlus, UserCheck, Download } from "lucide-react";
 
 const MOTION_EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -28,7 +27,7 @@ export function AuthLayout({
             <div className="relative flex w-full max-w-5xl overflow-visible rounded-xl border border-border bg-card shadow-md">
                 {/* Rail izquierdo */}
                 <aside className="hidden w-20 flex-col items-center gap-10 py-8 md:flex">
-                    <ChevronsRight className="size-6 text-text" aria-hidden />
+                    <img src="/favicon.svg" alt="Siga" className="size-6 text-text" aria-hidden />
                     <nav className="flex flex-col items-center gap-8">
                         {NAV.map((item) => {
                             const active = pathname?.startsWith(item.href);

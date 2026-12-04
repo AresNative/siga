@@ -6,6 +6,7 @@ import { motion } from "motion/react";
 import { AuthLayout } from "@/components/auth/auth-layout";
 import { FloatingField } from "@/components/auth/floating-field";
 import { loginAction, type ActionState } from "@/lib/auth/actions";
+import { PublicNavbar } from "@/components/landing/public-navbar";
 
 const initial: ActionState = {};
 

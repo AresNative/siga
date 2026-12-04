@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="55 48 280 310" fill="none" style="background:transparent">
+  <defs>
+    <linearGradient id="upper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3900A8"/>
+      <stop offset="0.52" stop-color="#7C2CF2"/>
+      <stop offset="1" stop-color="#9B5BFF"/>
+    </linearGradient>
+    <linearGradient id="lower" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#7A36F2"/>
+      <stop offset="0.52" stop-color="#4A0DBB"/>
+      <stop offset="1" stop-color="#250078"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(40 38) scale(1.08 1.08)">
+    <path d="M 155.0,16.0 L 143.0,16.0 L 132.0,21.0 L 33.0,79.0 L 25.0,88.0 L 22.0,98.0 L 22.0,139.0 L 28.0,153.0 L 125.0,207.0 L 134.0,207.0 L 166.0,188.0 L 168.0,184.0 L 166.0,177.0 L 79.0,127.0 L 74.0,123.0 L 74.0,121.0 L 145.0,76.0 L 155.0,75.0 L 258.0,132.0 L 264.0,133.0 L 266.0,131.0 L 266.0,83.0 L 263.0,76.0 L 258.0,71.0 Z" fill="url(#lower)"/>
+    <path d="M 162.0,101.0 L 154.0,101.0 L 125.0,118.0 L 123.0,121.0 L 124.0,128.0 L 216.0,183.0 L 216.0,186.0 L 141.0,233.0 L 129.0,232.0 L 28.0,177.0 L 24.0,177.0 L 22.0,182.0 L 22.0,222.0 L 25.0,231.0 L 29.0,235.0 L 131.0,290.0 L 148.0,289.0 L 256.0,225.0 L 263.0,217.0 L 266.0,209.0 L 266.0,168.0 L 260.0,157.0 Z" fill="url(#upper)"/>
+  </g>
+</svg>
