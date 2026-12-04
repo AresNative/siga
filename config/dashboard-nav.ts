@@ -64,11 +64,6 @@ export const DASHBOARD_NAV: DashboardNavItem[] = [
     icon: Wallet,
     roles: ["owner", "admin"],
   },
-  {
-    href: "/settings/preferencias",
-    label: "Configuración",
-    icon: Settings,
-  },
 ];
 
 export function filterNavByRole(role: TenantRole | null): DashboardNavItem[] {
