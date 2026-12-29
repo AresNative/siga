@@ -231,13 +231,13 @@ export const asiElectroTemplate: TemplateDefinition = {
     height: 1350,
     backgroundAsset: "asi-electro.jpg",
     fields: [
-        { key: "storeLogo", type: "image", label: "Logo de la tienda (opcional)", help: "PNG con fondo transparente, máx 500 KB." },
+        { key: "storeLogo", type: "image", label: "Logo de la tienda (opcional)", help: "PNG con fondo transparente, máx 500 KB.", removeBackground: false },
         { key: "storeInitials", type: "text", label: "Iniciales (fallback del logo)", default: "JJ", maxLength: 3 },
         { key: "slogan", type: "text", label: "Frase superior", default: "ELEGANCIA EN TU HOGAR", maxLength: 40, required: true },
-        { key: "brandLogo", type: "image", label: "Logo de la marca (opcional)", help: "Ej. mabe, Midea, LG." },
+        { key: "brandLogo", type: "image", label: "Logo de la marca (opcional)", help: "Ej. mabe, Midea, LG.", removeBackground: false },
         { key: "brandName", type: "text", label: "Marca (texto de fallback)", default: "mabe", maxLength: 20 },
 
-        { key: "productImage", type: "image", label: "Foto principal del producto", required: true, help: "PNG con transparencia recomendado." },
+        { key: "productImage", type: "image", label: "Foto principal del producto", required: true, help: "PNG con transparencia recomendado.", removeBackground: false },
         { key: "productBadge", type: "text", label: "Badge superior", default: "LAVADORA", maxLength: 20 },
         { key: "productName", type: "text", label: "Nombre del producto", default: "AUTOMÁTICA 22 KG", maxLength: 40, required: true },
         { key: "productSubtitle", type: "text", label: "Subtítulo", default: "CON PANEL DIGITAL Y TAPA DE CRISTAL", maxLength: 60 },
@@ -246,7 +246,7 @@ export const asiElectroTemplate: TemplateDefinition = {
         { key: "priceLabel", type: "text", label: "Etiqueta del precio", default: "PAGO BIMESTRAL", maxLength: 25 },
         { key: "priceSublabel", type: "text", label: "Sublabel del precio", default: "(24 pagos)", maxLength: 20 },
 
-        { key: "secondaryImage", type: "image", label: "Foto secundaria (opcional)", help: "Se muestra pequeña abajo a la izquierda." },
+        { key: "secondaryImage", type: "image", label: "Foto secundaria (opcional)", help: "Se muestra pequeña abajo a la izquierda.", removeBackground: false },
 
         { key: "features", type: "features", label: "Características destacadas", min: 0, max: 2, itemLabel: "Característica" },
     ],

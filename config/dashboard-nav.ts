@@ -28,6 +28,12 @@ export const DASHBOARD_NAV: DashboardNavItem[] = [
     icon: LayoutDashboard,
   },
   {
+    href: "/publicidad",
+    label: "Publicidad",
+    icon: Megaphone,
+    roles: ["owner", "admin", "member"],
+  },
+  {
     href: "/compras",
     label: "Compras",
     icon: ShoppingCart,
@@ -38,12 +44,6 @@ export const DASHBOARD_NAV: DashboardNavItem[] = [
     href: "/ventas",
     label: "Ventas",
     icon: Tag,
-    roles: ["owner", "admin", "member"],
-  },
-  {
-    href: "/subastas",
-    label: "Subastas",
-    icon: Gavel,
     roles: ["owner", "admin", "member"],
   },
   {
@@ -63,12 +63,6 @@ export const DASHBOARD_NAV: DashboardNavItem[] = [
     label: "Nómina",
     icon: Wallet,
     roles: ["owner", "admin"],
-  },
-  {
-    href: "/publicidad",
-    label: "Publicidad",
-    icon: Megaphone,
-    roles: ["owner", "admin", "member"],
   },
 ];
 

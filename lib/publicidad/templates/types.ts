@@ -11,6 +11,7 @@ export type TextField = {
 };
 
 export type ImageField = {
+  removeBackground: boolean;
   key: string;
   type: "image";
   label: string;

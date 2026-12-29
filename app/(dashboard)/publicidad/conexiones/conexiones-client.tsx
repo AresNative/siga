@@ -112,7 +112,7 @@ export function ConexionesClient({
 
             {canManage && (
                 <>
-                    <section className="space-y-2">
+                    <section className="space-y-3">
                         <h2 className="text-lg font-semibold">Conectar Facebook / Instagram</h2>
                         <p className="text-sm text-muted">
                             Autoriza la cuenta de Meta del negocio. Se conectarán las páginas donde
