@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
-import { getSession } from "@/lib/auth/session";
+import { getApiContext } from "@/lib/publicidad/context";
 import { listConnections } from "@/lib/publicidad/connections";
 import { CrearClient } from "./crear-client";
 
@@ -14,9 +14,9 @@ export default function CrearPage() {
 
 async function CrearData() {
     await connection();
-    const { tenantId } = await getSession();
-    if (!tenantId) return null;
+    const ctx = await getApiContext();
+    if (!ctx) return null;
 
-    const connections = await listConnections(tenantId);
+    const connections = await listConnections(ctx.tenantId, ctx.userId, ctx.role);
     return <CrearClient connections={connections} />;
 }

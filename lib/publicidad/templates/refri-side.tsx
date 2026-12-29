@@ -235,9 +235,9 @@ export const refriSideTemplate: TemplateDefinition = {
     height: 1350,
     backgroundAsset: "refri-side-bg.jpg",
     fields: [
-        { key: "storeLogo", type: "image", label: "Logo tienda (opcional)" },
+        { key: "storeLogo", type: "image", label: "Logo tienda (opcional)", removeBackground: false },
         { key: "storeInitials", type: "text", label: "Iniciales (fallback)", default: "JJ", maxLength: 3 },
-        { key: "brandLogo", type: "image", label: "Logo marca (opcional)" },
+        { key: "brandLogo", type: "image", label: "Logo marca (opcional)", removeBackground: false },
         { key: "brandName", type: "text", label: "Marca (fallback)", default: "ASI", maxLength: 20 },
         { key: "slogan", type: "text", label: "Frase superior", default: "ELEGANCIA EN TU HOGAR", maxLength: 40, required: true },
 
@@ -248,8 +248,8 @@ export const refriSideTemplate: TemplateDefinition = {
 
         { key: "features", type: "features", label: "Características", min: 3, max: 5, itemLabel: "Especificación" },
 
-        { key: "productImage", type: "image", label: "Foto principal del producto", required: true },
-        { key: "interiorImage", type: "image", label: "Foto de interior (opcional)" },
+        { key: "productImage", type: "image", label: "Foto principal del producto", required: true, removeBackground: false },
+        { key: "interiorImage", type: "image", label: "Foto de interior (opcional)", removeBackground: false },
 
         { key: "calloutTitle", type: "text", label: "Título del callout", default: "¡CON WIFI!", maxLength: 25 },
         { key: "calloutDesc", type: "text", label: "Descripción del callout", default: "Controla tu refrigerador desde cualquier lugar con MideaSmart Home.", maxLength: 80 },

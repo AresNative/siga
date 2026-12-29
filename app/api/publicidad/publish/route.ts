@@ -13,13 +13,17 @@ import {
 } from "@/lib/publicidad/meta";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
-//export const runtime = "nodejs";
+const CAPTION_MAX = {
+  facebook: 63206,
+  instagram: 2200,
+  whatsapp: 1024,
+} as const;
 
 const body = z.object({
   imageId: z.string().uuid(),
   platform: z.enum(["facebook", "instagram", "whatsapp"]),
   connectionId: z.string().uuid().optional(),
-  caption: z.string().max(1000).optional().default(""),
+  caption: z.string().max(2200).optional().default(""),
   phone: z.string().optional(),
 });
 
@@ -34,6 +38,23 @@ export async function POST(req: NextRequest) {
   }
 
   const { imageId, platform, connectionId, caption, phone } = parsed.data;
+
+  if (caption.length > CAPTION_MAX[platform]) {
+    return NextResponse.json(
+      {
+        error: `El texto excede el máximo para ${platform} (${CAPTION_MAX[platform]} caracteres)`,
+      },
+      { status: 400 },
+    );
+  }
+
+  if (platform === "whatsapp" && !phone?.trim()) {
+    return NextResponse.json(
+      { error: "Indica el teléfono destino (con lada de país)" },
+      { status: 400 },
+    );
+  }
+
   const admin = supabaseAdmin();
 
   const { data: image } = await admin
@@ -52,26 +73,33 @@ export async function POST(req: NextRequest) {
 
   const connection = await resolveConnection(
     ctx.tenantId,
+    ctx.userId,
+    ctx.role,
     platform,
     connectionId,
   );
+
   if (!connection) {
     return NextResponse.json(
       {
-        error: `No hay una cuenta de ${platform} conectada. Ve a /publicidad/conexiones.`,
+        error: `No hay una cuenta de ${platform} conectada y disponible. Ve a /publicidad/conexiones.`,
       },
       { status: 409 },
     );
   }
 
-  if (platform === "whatsapp" && !phone) {
+  let token: string;
+  try {
+    token = await getConnectionToken(connection.id);
+  } catch {
+    await markNeedsReauth(connection.id);
     return NextResponse.json(
-      { error: "Indica el teléfono destino (con lada de país)" },
-      { status: 400 },
+      {
+        error: "No se pudo leer el token de la conexión. Reconecta la cuenta.",
+      },
+      { status: 409 },
     );
   }
-
-  const token = await getConnectionToken(connection.id);
 
   const { data: blob, error: downloadError } = await admin.storage
     .from("publicidad-generated")
@@ -99,7 +127,6 @@ export async function POST(req: NextRequest) {
         )
       ).id;
     } else if (platform === "instagram") {
-      // Instagram exige una URL pública: usamos una firmada de corta vida.
       const { data: signed } = await admin.storage
         .from("publicidad-generated")
         .createSignedUrl(image.generated_path, 3600);
@@ -128,19 +155,29 @@ export async function POST(req: NextRequest) {
       ).id;
     }
 
-    await admin.from("publications").insert({
-      tenant_id: ctx.tenantId,
-      user_id: ctx.userId,
-      image_id: image.id,
-      connection_id: connection.id,
-      platform,
-      caption,
-      phone: phone ?? null,
-      status: "success",
-      external_id: externalId ?? null,
-    });
+    const { data: pub } = await admin
+      .from("publications")
+      .insert({
+        tenant_id: ctx.tenantId,
+        user_id: ctx.userId,
+        image_id: image.id,
+        connection_id: connection.id,
+        platform,
+        caption,
+        phone: phone ?? null,
+        status: "success",
+        external_id: externalId ?? null,
+      })
+      .select("id")
+      .single();
 
-    return NextResponse.json({ ok: true, platform, externalId });
+    return NextResponse.json({
+      ok: true,
+      publicationId: pub?.id,
+      platform,
+      externalId,
+      accountName: connection.external_account_name,
+    });
   } catch (err) {
     const e = err as Error & { metaCode?: number };
 
@@ -153,14 +190,16 @@ export async function POST(req: NextRequest) {
       caption,
       phone: phone ?? null,
       status: "failed",
-      error: e.message,
+      error: e.message.slice(0, 500),
     });
 
-    // Token inválido/revocado → pedir reconexión al tenant
     if (e.metaCode === 190 || e.metaCode === 102) {
       await markNeedsReauth(connection.id);
     }
 
-    return NextResponse.json({ error: e.message }, { status: 502 });
+    return NextResponse.json(
+      { error: e.message, metaCode: e.metaCode, connectionId: connection.id },
+      { status: 502 },
+    );
   }
 }

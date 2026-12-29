@@ -4,14 +4,12 @@ import { getApiContext } from "@/lib/publicidad/context";
 import { listConnections } from "@/lib/publicidad/connections";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
-
-
 export async function GET() {
   const ctx = await getApiContext();
   if (!ctx)
     return NextResponse.json({ error: "No autenticado" }, { status: 401 });
   return NextResponse.json({
-    connections: await listConnections(ctx.tenantId),
+    connections: await listConnections(ctx.tenantId, ctx.userId, ctx.role),
   });
 }
 

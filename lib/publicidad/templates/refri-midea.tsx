@@ -152,20 +152,17 @@ export const refriMideaTemplate: TemplateDefinition = {
         { key: "productTitle", type: "text", label: "Título del producto", default: "REFRIGERADOR MIDEA 19 PIES", maxLength: 40, required: true },
         { key: "modelLine", type: "text", label: "Línea de modelo/pago", default: "ABONO BIMESTRAL $1291 · MODELO MDRF700FGM46", maxLength: 60 },
         { key: "footnote", type: "text", label: "Nota al pie (opcional)", default: "DISTRIBUYE Y MANTIENE LA TEMPERATURA EN TODOS LOS COMPARTIMENTOS", maxLength: 80 },
-
-        { key: "productImage", type: "image", label: "Foto principal del producto", required: true },
-        { key: "detail1Image", type: "image", label: "Detalle 1" },
+        { key: "productImage", type: "image", label: "Foto principal del producto", required: true, removeBackground: false },
+        { key: "detail1Image", type: "image", label: "Detalle 1", removeBackground: false },
         { key: "detail1Caption", type: "text", label: "Pie de foto 1", default: "Exclusiva parrilla deslizable con compartimentos.", maxLength: 60 },
-        { key: "detail2Image", type: "image", label: "Detalle 2" },
+        { key: "detail2Image", type: "image", label: "Detalle 2", removeBackground: false },
         { key: "detail2Caption", type: "text", label: "Pie de foto 2", default: "Certificación de Ahorro Energético.", maxLength: 60 },
-        { key: "detail3Image", type: "image", label: "Detalle 3" },
+        { key: "detail3Image", type: "image", label: "Detalle 3", removeBackground: false },
         { key: "detail3Caption", type: "text", label: "Pie de foto 3", default: "Anaquel con capacidad ideal para tus alimentos.", maxLength: 60 },
-
         { key: "price", type: "text", label: "Precio grande (amarillo)", default: "$1291", maxLength: 15, required: true },
         { key: "priceLabel", type: "text", label: "Etiqueta del precio", default: "ABONO BIMESTRAL", maxLength: 30 },
         { key: "priceSublabel", type: "text", label: "Sublabel", default: "(24 pagos)", maxLength: 20 },
-
-        { key: "brandLogo", type: "image", label: "Logo de la marca (opcional)" },
+        { key: "brandLogo", type: "image", label: "Logo de la marca (opcional)", removeBackground: false },
     ],
     render,
 };

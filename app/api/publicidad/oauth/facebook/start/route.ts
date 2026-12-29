@@ -1,4 +1,3 @@
-"use server";
 import { NextResponse } from "next/server";
 import { getApiContext } from "@/lib/publicidad/context";
 import { signState, facebookAuthUrl } from "@/lib/publicidad/oauth";

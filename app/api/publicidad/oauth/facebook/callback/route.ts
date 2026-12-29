@@ -7,13 +7,19 @@ import {
 } from "@/lib/publicidad/oauth";
 import { upsertConnection } from "@/lib/publicidad/connections";
 
-
-
 export async function GET(req: NextRequest) {
   const base = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
   const { searchParams } = new URL(req.url);
   const code = searchParams.get("code");
   const stateRaw = searchParams.get("state");
+  const errorParam = searchParams.get("error");
+  const errorReason = searchParams.get("error_reason");
+
+  if (errorParam) {
+    return NextResponse.redirect(
+      `${base}/publicidad/conexiones?error=${encodeURIComponent(errorReason ?? errorParam)}`,
+    );
+  }
 
   if (!code || !stateRaw) {
     return NextResponse.redirect(`${base}/publicidad/conexiones?error=oauth`);
@@ -26,18 +32,13 @@ export async function GET(req: NextRequest) {
 
   try {
     let userToken = await fbExchangeCode(code);
-
-    // Facebook Login for Business puede devolver un token de negocio directamente;
-    // si el intercambio a largo plazo falla, seguimos con el obtenido.
     try {
       userToken = await fbLongLived(userToken);
     } catch {
-      // no-op
+      // si falla la extensión seguimos con el token obtenido
     }
 
     const pages = await fbMeAccounts(userToken);
-
-    // Solo páginas donde el usuario puede publicar.
     const manageable = pages.filter(
       (p) =>
         !p.tasks ||
@@ -67,7 +68,6 @@ export async function GET(req: NextRequest) {
           externalAccountId: page.instagram_business_account.id,
           parentId: page.id,
           name: page.instagram_business_account.username ?? page.name,
-          // El Page access token es el que publica en la cuenta profesional vinculada.
           token: page.access_token,
           metadata: { page_id: page.id },
         });
@@ -79,7 +79,7 @@ export async function GET(req: NextRequest) {
       `${base}/publicidad/conexiones?ok=${connected}`,
     );
   } catch (err) {
-    const message = encodeURIComponent((err as Error).message);
+    const message = encodeURIComponent((err as Error).message.slice(0, 200));
     return NextResponse.redirect(
       `${base}/publicidad/conexiones?error=${message}`,
     );

@@ -1,7 +1,6 @@
-// conexiones/page.tsx
 import { Suspense } from "react";
 import { connection } from "next/server";
-import { getSession } from "@/lib/auth/session";
+import { getApiContext } from "@/lib/publicidad/context";
 import { listConnections } from "@/lib/publicidad/connections";
 import { ConexionesClient } from "./conexiones-client";
 
@@ -15,9 +14,11 @@ export default function ConexionesPage() {
 
 async function ConexionesData() {
     await connection();
-    const { tenantId, role } = await getSession();
-    if (!tenantId || !role) return null;
+    const ctx = await getApiContext();
+    if (!ctx) return null;
 
-    const connections = await listConnections(tenantId);
-    return <ConexionesClient connections={connections} canManage={role !== "member"} />;
+    const connections = await listConnections(ctx.tenantId, ctx.userId, ctx.role);
+    return (
+        <ConexionesClient connections={connections} canManage={ctx.role !== "member"} />
+    );
 }
