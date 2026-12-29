@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { requireRole } from "@/lib/auth/require-role";
 
 export default function NominaPage() {
@@ -10,7 +11,9 @@ export default function NominaPage() {
 }
 
 async function NominaContent() {
-    // Solo owner/admin. Si un member entra por URL directa, redirect a /dashboard.
+    // Detiene el prerenderizado aquí: el resto solo corre en request time.
+    await connection();
+
     const { role } = await requireRole(["owner", "admin"]);
 
     return (
@@ -21,7 +24,7 @@ async function NominaContent() {
                     Acceso restringido a {role === "owner" ? "propietarios" : "administradores"}.
                 </p>
             </header>
-            {/* contenido */}
+            {/* contenido del módulo */}
         </div>
     );
 }

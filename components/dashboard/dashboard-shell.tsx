@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Bell, Search, Sparkles, Settings } from "lucide-react";
+import { Bell, Search, Sparkles, Settings, LucideIcon } from "lucide-react";
 import {
     filterNavByRole,
     type DashboardNavItem,
@@ -42,7 +42,7 @@ export function DashboardShell({
                     avatarUrl={avatarUrl}
                     onAsk={onAsk}
                 />
-                <main className="flex-1 p-4 pb-24 md:p-6 lg:pb-6">{children}</main>
+                <main className="flex-1 p-4 pb-24 md:p-6">{children}</main>
             </div>
 
             <MobileBar nav={nav} />
@@ -51,7 +51,6 @@ export function DashboardShell({
 }
 
 /* ────────────────────────────── SIDEBAR ────────────────────────────── */
-
 function Sidebar({
     nav,
     productName,
@@ -60,63 +59,42 @@ function Sidebar({
     productName: string;
 }) {
     const pathname = usePathname();
-    const [hovered, setHovered] = useState<string | null>(null);
-    const settingsActive = pathname?.startsWith("/settings");
+    const settingsActive = !!pathname?.startsWith("/settings");
 
     return (
         <aside
-            className="fixed inset-y-0 left-0 z-30 hidden w-[72px] flex-col items-center gap-1 border-r border-border bg-card py-4 md:flex"
+            className="fixed inset-y-0 left-0 z-30 hidden w-[72px] flex-col items-center border-r border-border bg-card py-4 md:flex"
             aria-label="Navegación principal"
         >
-            {/* Logo */}
             <Link
                 href="/dashboard"
-                className="mb-3 flex size-10 items-center justify-center rounded-lg bg-primary text-sm font-bold text-primary-contrast"
                 aria-label={productName}
+                className="mb-3 flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary text-sm font-bold text-primary-contrast"
             >
                 {productName[0]}
             </Link>
 
-            {/* Módulos */}
-            <nav className="flex flex-1 flex-col items-center gap-1">
-                {nav.map((item) => {
-                    const active = pathname?.startsWith(item.href);
-                    const Icon = item.icon;
-                    return (
-                        <RailLink
-                            key={item.href}
-                            href={item.href}
-                            label={item.label}
-                            active={!!active}
-                            badge={item.badge}
-                            hovered={hovered === item.href}
-                            onHoverStart={() => setHovered(item.href)}
-                            onHoverEnd={() => setHovered(null)}
-                        >
-                            <Icon
-                                className={`size-5 transition-colors duration-200 ${active ? "text-accent-fg" : "text-muted group-hover:text-text"
-                                    }`}
-                            />
-                        </RailLink>
-                    );
-                })}
+            {/* Scroll propio: los iconos nunca se salen de la pantalla */}
+            <nav className="flex min-h-0 w-full flex-1 flex-col items-center gap-1 overflow-y-auto overflow-x-hidden py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                {nav.map((item) => (
+                    <RailLink
+                        key={item.href}
+                        href={item.href}
+                        label={item.label}
+                        icon={item.icon}
+                        badge={item.badge}
+                        active={!!pathname?.startsWith(item.href)}
+                    />
+                ))}
             </nav>
 
-            {/* Ajustes + logout */}
-            <div className="mt-auto flex flex-col items-center gap-1 border-t border-border pt-2">
+            <div className="mt-2 flex shrink-0 flex-col items-center gap-1 border-t border-border pt-2">
                 <RailLink
                     href="/settings/preferencias"
                     label="Configuración"
-                    active={!!settingsActive}
-                    hovered={hovered === "__settings"}
-                    onHoverStart={() => setHovered("__settings")}
-                    onHoverEnd={() => setHovered(null)}
-                >
-                    <Settings
-                        className={`size-5 transition-colors duration-200 ${settingsActive ? "text-accent-fg" : "text-muted group-hover:text-text"
-                            }`}
-                    />
-                </RailLink>
+                    icon={Settings}
+                    active={settingsActive}
+                />
                 <LogoutButton />
             </div>
         </aside>
@@ -126,30 +104,36 @@ function Sidebar({
 function RailLink({
     href,
     label,
+    icon: Icon,
     active,
     badge,
-    hovered,
-    onHoverStart,
-    onHoverEnd,
-    children,
 }: {
     href: string;
     label: string;
+    icon: LucideIcon;
     active: boolean;
     badge?: number;
-    hovered: boolean;
-    onHoverStart: () => void;
-    onHoverEnd: () => void;
-    children: React.ReactNode;
 }) {
+    const ref = useRef<HTMLAnchorElement>(null);
+    const [tipTop, setTipTop] = useState<number | null>(null);
+
+    const show = () => {
+        const r = ref.current?.getBoundingClientRect();
+        if (r) setTipTop(r.top + r.height / 2);
+    };
+    const hide = () => setTipTop(null);
+
     return (
         <Link
+            ref={ref}
             href={href}
-            onMouseEnter={onHoverStart}
-            onMouseLeave={onHoverEnd}
             aria-current={active ? "page" : undefined}
             aria-label={label}
-            className="group relative flex size-11 items-center justify-center rounded-lg"
+            onMouseEnter={show}
+            onMouseLeave={hide}
+            onFocus={show}
+            onBlur={hide}
+            className="group relative flex size-11 shrink-0 items-center justify-center rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
             {active && (
                 <motion.span
@@ -158,22 +142,29 @@ function RailLink({
                     transition={{ duration: 0.2, ease: EASE }}
                 />
             )}
-            <span className="relative z-10">{children}</span>
+
+            <Icon
+                className={`relative z-10 size-5 transition-colors duration-200 ${active ? "text-accent-fg" : "text-muted group-hover:text-text"
+                    }`}
+            />
+
             {!!badge && (
                 <span className="absolute right-0.5 top-0.5 z-10 flex min-w-4 items-center justify-center rounded-full bg-danger px-1 text-[9px] font-semibold leading-4 text-white">
                     {badge}
                 </span>
             )}
 
+            {/* fixed: no lo recorta el overflow del nav */}
             <AnimatePresence>
-                {hovered && (
+                {tipTop !== null && (
                     <motion.span
-                        initial={{ opacity: 0, x: -6 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: -6 }}
-                        transition={{ duration: 0.15 }}
                         role="tooltip"
-                        className="pointer-events-none absolute left-14 top-1/2 z-20 -translate-y-1/2 whitespace-nowrap rounded-md bg-primary px-2.5 py-1.5 text-xs font-medium text-primary-contrast shadow-md"
+                        initial={{ opacity: 0, x: -6, y: "-50%" }}
+                        animate={{ opacity: 1, x: 0, y: "-50%" }}
+                        exit={{ opacity: 0, x: -6, y: "-50%" }}
+                        transition={{ duration: 0.15 }}
+                        style={{ top: tipTop }}
+                        className="pointer-events-none fixed left-[80px] z-40 whitespace-nowrap rounded-md bg-primary px-2.5 py-1.5 text-xs font-medium text-primary-contrast shadow-md"
                     >
                         {label}
                     </motion.span>
