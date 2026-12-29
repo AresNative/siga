@@ -1,8 +1,10 @@
-import { NextResponse } from "next/server";
+import { NextResponse, connection } from "next/server";
 import { getApiContext } from "@/lib/publicidad/context";
 import { signState, facebookAuthUrl } from "@/lib/publicidad/oauth";
 
 export async function GET() {
+  await connection(); // 👈 declara que este handler es dinámico
+
   const ctx = await getApiContext();
   if (!ctx)
     return NextResponse.json({ error: "No autenticado" }, { status: 401 });
