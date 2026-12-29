@@ -7,8 +7,7 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 import { templates, type TemplateId } from "@/lib/publicidad/templates";
 import { createElement } from "react";
 
-export const runtime = "nodejs";
-
+//export const runtime = "nodejs";
 
 const W = 1080;
 const H = 1350;

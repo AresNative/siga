@@ -13,8 +13,7 @@ import {
 } from "@/lib/publicidad/meta";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
-export const runtime = "nodejs";
-
+//export const runtime = "nodejs";
 
 const body = z.object({
   imageId: z.string().uuid(),
