@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import { SprintForm } from "./sprint-form";
+import { TareaForm } from "./tarea-form";
 import {
     DndContext,
     DragOverlay,
@@ -12,7 +14,7 @@ import {
 } from "@dnd-kit/core";
 import { SortableContext, verticalListSortingStrategy, useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { createClient } from "@/lib/supabase/client"; // cliente de navegador
+import { createClient } from "@/lib/supabase/client";
 import { moveTareaAction } from "@/lib/proyectos/actions";
 import { ESTADOS_TAREA, type EstadoTarea, type Proyecto, type Sprint, type Tarea } from "@/lib/proyectos/types";
 
@@ -31,6 +33,10 @@ export function TableroScrum({
     const [tareas, setTareas] = useState<Tarea[]>(tareasIniciales);
     const [activeId, setActiveId] = useState<string | null>(null);
     const supabase = createClient();
+
+    const [showSprintForm, setShowSprintForm] = useState(false);
+    const [showTareaForm, setShowTareaForm] = useState(false);
+    const [columnaTarea, setColumnaTarea] = useState<EstadoTarea>("backlog");
 
     // ─── Realtime: escuchar cambios en tareas ────────────────
     useEffect(() => {
@@ -75,14 +81,12 @@ export function TableroScrum({
         for (const t of tareas) {
             map[t.estado].push(t);
         }
-        // Ordenar por posición dentro de cada columna
         for (const estado of COLUMNAS) {
             map[estado].sort((a, b) => a.posicion - b.posicion);
         }
         return map;
     }, [tareas]);
 
-    // ─── Sensores de dnd-kit ─────────────────────────────────
     const sensors = useSensors(
         useSensor(PointerSensor, { activationConstraint: { distance: 5 } })
     );
@@ -100,26 +104,21 @@ export function TableroScrum({
         const tarea = tareas.find((t) => t.id === tareaId);
         if (!tarea) return;
 
-        // Determinar nuevo estado según la columna sobre la que se suelta
         const nuevoEstado = over.data.current?.estado as EstadoTarea | undefined;
         if (!nuevoEstado || nuevoEstado === tarea.estado) return;
 
-        // Posición tentativa: al final de la columna destino
         const tareasDestino = tareasPorEstado[nuevoEstado];
         const nuevaPosicion =
             tareasDestino.length > 0 ? tareasDestino[tareasDestino.length - 1].posicion + 1 : 1;
 
-        // Actualización optimista
         setTareas((prev) =>
             prev.map((t) =>
                 t.id === tareaId ? { ...t, estado: nuevoEstado, posicion: nuevaPosicion } : t
             )
         );
 
-        // Llamada al servidor
         const res = await moveTareaAction(tareaId, nuevoEstado, nuevaPosicion, proyecto.id);
         if (res.error) {
-            // Rollback en caso de error
             setTareas((prev) =>
                 prev.map((t) =>
                     t.id === tareaId ? { ...t, estado: tarea.estado, posicion: tarea.posicion } : t
@@ -130,9 +129,50 @@ export function TableroScrum({
         }
     };
 
+    const openTareaForm = (estado: EstadoTarea) => {
+        setColumnaTarea(estado);
+        setShowTareaForm(true);
+    };
+
     return (
         <div className="p-6">
-            <h1 className="mb-4 text-2xl font-semibold">{proyecto.nombre}</h1>
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h1 className="text-2xl font-semibold">{proyecto.nombre}</h1>
+                    {proyecto.descripcion && (
+                        <p className="text-sm text-muted">{proyecto.descripcion}</p>
+                    )}
+                </div>
+                <div className="flex gap-2">
+                    <button
+                        type="button"
+                        onClick={() => setShowSprintForm(true)}
+                        className="rounded-lg border border-border px-3 py-1.5 text-sm font-medium hover:bg-accent-soft"
+                    >
+                        + Nuevo sprint
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => openTareaForm("backlog")}
+                        className="rounded-xl bg-accent px-4 py-1.5 text-sm font-medium text-white"
+                    >
+                        + Nueva tarea
+                    </button>
+                </div>
+            </div>
+
+            {sprints.length > 0 && (
+                <div className="mb-4 flex flex-wrap gap-2 text-xs">
+                    {sprints.map((s) => (
+                        <span
+                            key={s.id}
+                            className="rounded-full border border-border px-2 py-0.5 text-muted"
+                        >
+                            {s.nombre} · {s.estado}
+                        </span>
+                    ))}
+                </div>
+            )}
 
             <DndContext
                 sensors={sensors}
@@ -146,6 +186,7 @@ export function TableroScrum({
                             key={estado}
                             estado={estado}
                             tareas={tareasPorEstado[estado]}
+                            onAdd={openTareaForm}
                         />
                     ))}
                 </div>
@@ -155,15 +196,76 @@ export function TableroScrum({
                     ) : null}
                 </DragOverlay>
             </DndContext>
+
+            {/* Modal Sprint */}
+            {showSprintForm && (
+                <div
+                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+                    onClick={() => setShowSprintForm(false)}
+                >
+                    <div
+                        className="w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-xl"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <SprintForm
+                            proyectoId={proyecto.id}
+                            onClose={() => {
+                                setShowSprintForm(false);
+                                router.refresh();
+                            }}
+                        />
+                    </div>
+                </div>
+            )}
+
+            {/* Modal Tarea */}
+            {showTareaForm && (
+                <div
+                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+                    onClick={() => setShowTareaForm(false)}
+                >
+                    <div
+                        className="w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-xl"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <TareaForm
+                            proyectoId={proyecto.id}
+                            estadoInicial={columnaTarea}
+                            onClose={() => {
+                                setShowTareaForm(false);
+                                router.refresh();
+                            }}
+                        />
+                    </div>
+                </div>
+            )}
         </div>
     );
 }
 
-function Columna({ estado, tareas }: { estado: EstadoTarea; tareas: Tarea[] }) {
+function Columna({
+    estado,
+    tareas,
+    onAdd,
+}: {
+    estado: EstadoTarea;
+    tareas: Tarea[];
+    onAdd: (estado: EstadoTarea) => void;
+}) {
     return (
         <div className="flex flex-col rounded-xl border border-border bg-card/50">
-            <div className={`rounded-t-xl px-3 py-2 text-sm font-semibold ${ESTADOS_TAREA[estado].color}`}>
-                {ESTADOS_TAREA[estado].label} ({tareas.length})
+            <div className={`flex items-center justify-between rounded-t-xl px-3 py-2 text-sm font-semibold ${ESTADOS_TAREA[estado].color}`}>
+                <span>
+                    {ESTADOS_TAREA[estado].label} ({tareas.length})
+                </span>
+                <button
+                    type="button"
+                    onClick={() => onAdd(estado)}
+                    aria-label={`Nueva tarea en ${ESTADOS_TAREA[estado].label}`}
+                    className="rounded-full px-2 text-base leading-none hover:bg-black/10"
+                >
+                    +
+                </button>
             </div>
             <SortableContext
                 items={tareas.map((t) => t.id)}
@@ -173,6 +275,9 @@ function Columna({ estado, tareas }: { estado: EstadoTarea; tareas: Tarea[] }) {
                     {tareas.map((tarea) => (
                         <TareaSortable key={tarea.id} tarea={tarea} />
                     ))}
+                    {tareas.length === 0 && (
+                        <p className="py-6 text-center text-xs text-muted">Sin tareas</p>
+                    )}
                 </div>
             </SortableContext>
         </div>

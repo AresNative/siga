@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { getSession } from "@/lib/auth/session";
 import type { Reunion } from "@/lib/reuniones/types";
+import { connection } from "next/server";
 import { ReunionesClient } from "./reuniones-client";
 
 const COLS = "id,titulo,descripcion,inicio,fin,tipo,enlace,asistentes";
@@ -19,7 +20,9 @@ export default async function ReunionesPage({
     searchParams,
 }: {
     searchParams: Promise<{ d?: string }>;
-}) {
+    }) {
+    await connection();
+
     const { d } = await searchParams;
     const { tenantId } = await getSession();
     const monday = mondayOf(d);
