@@ -71,7 +71,9 @@ function Sidebar({
                 aria-label={productName}
                 className="mb-3 flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary text-sm font-bold text-primary-contrast"
             >
-                {productName[0]}
+                <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-contrast">
+                    <img src="/favicon.svg" alt="Siga" className="size-6 text-text" aria-hidden />
+                </span>
             </Link>
 
             {/* Scroll propio: los iconos nunca se salen de la pantalla */}
