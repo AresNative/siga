@@ -3,10 +3,18 @@ import { connection } from "next/server";
 import { getSession } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 import { PreferenciasForm } from "./preferencias-form";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function PreferenciasPage() {
     return (
-        <Suspense fallback={<div className="p-6 text-muted">Cargando preferencias…</div>}>
+        <Suspense
+            fallback={
+                <div className="space-y-4 p-6">
+                    <Skeleton className="h-8 w-48" />
+                    <Skeleton className="h-64 w-full rounded-xl" />
+                </div>
+            }
+        >
             <PrefData />
         </Suspense>
     );

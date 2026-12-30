@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { DashboardShell } from "@/components/dashboard/dashboard-shell";
 import { getSession } from "@/lib/auth/session";
+import "react-loading-skeleton/dist/skeleton.css";
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
     return (

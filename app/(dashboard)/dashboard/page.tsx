@@ -6,6 +6,7 @@ import { ProviderSchedule, type ScheduleRow } from "@/components/dashboard/provi
 import { AgentInbox, type AgentInboxItem } from "@/components/dashboard/agent-inbox";
 import { AskPanel } from "@/components/dashboard/ask-panel";
 import { getSession } from "@/lib/auth/session";
+import { DashboardPageSkeleton } from "@/components/dashboard/dashboard-skeletons";
 
 // Datos de ejemplo para la agenda y el inbox (los conectaremos a BD en la Fase 1)
 const SCHEDULE: ScheduleRow[] = [
@@ -34,7 +35,7 @@ const INBOX: AgentInboxItem[] = [
 
 export default function DashboardPage() {
     return (
-        <Suspense fallback={<DashboardSkeleton />}>
+        <Suspense fallback={<DashboardPageSkeleton />}>
             <DashboardContent />
         </Suspense>
     );

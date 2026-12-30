@@ -3,10 +3,18 @@ import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { getSession } from "@/lib/auth/session";
 import { OrdenesClient } from "./ordenes-client";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function OrdenesPage() {
     return (
-        <Suspense fallback={<div className="p-8 text-center text-muted">Cargando órdenes...</div>}>
+        <Suspense
+            fallback={
+                <div className="space-y-4 p-6">
+                    <Skeleton className="h-8 w-48" />
+                    <Skeleton className="h-64 w-full rounded-xl" />
+                </div>
+            }
+        >
             <OrdenesData />
         </Suspense>
     );

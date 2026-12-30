@@ -1,10 +1,18 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { requireRole } from "@/lib/auth/require-role";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function NominaPage() {
     return (
-        <Suspense fallback={<div className="p-8 text-center text-muted">Verificando acceso…</div>}>
+        <Suspense
+            fallback={
+                <div className="space-y-4 p-6">
+                    <Skeleton className="h-8 w-48" />
+                    <Skeleton className="h-64 w-full rounded-xl" />
+                </div>
+            }
+        >
             <NominaContent />
         </Suspense>
     );
